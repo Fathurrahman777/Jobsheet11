@@ -1,7 +1,12 @@
+import java.util.Scanner;
 public class Kafe22 {
-    public static void Menu(String namaPelanggan, boolean isMember) {
+
+    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         if (isMember) {
             System.out.println("anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+        if (jamKunjung >= 14 && jamKunjung <=16) {
+            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -14,6 +19,22 @@ public class Kafe22 {
         System.out.println("Silanhkan pilih menu yang anda inginkan");
     }
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Scanner sc = new Scanner(System.in);
+
+            System.out.print("Masukkan nama pelanggan : ");
+            String nama = sc.nextLine();
+            System.out.print("Status member (y/n)     : ");
+            String status = sc.nextLine();
+            System.out.print("Masukkan jam kunjung    : ");
+            int jam = sc.nextInt();
+
+            boolean member = false;
+            if (status.equalsIgnoreCase("y")) {
+                member = true;
+            }
+
+            Menu(nama, member, jam);
+
+            sc.close();
     }
 }
