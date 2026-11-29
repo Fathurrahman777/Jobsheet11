@@ -21,12 +21,24 @@ public class Kafe22 {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
 
-        System.out.print("\nMasukkan nomor menu yang di ingin anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        String status = "y";
+        int totalBayar = 0;
 
-        int totalBayar = hitungTotalHarga22(pilihanMenu, banyakItem);
+        while (status.equalsIgnoreCase("y")) {
+        System.out.print("\nMasukkan nomor menu yang di ingin anda pesan : ");
+        int pilihanMenu = sc.nextInt();
+
+            if (pilihanMenu >= 1 && pilihanMenu <= 6 ) {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = sc.nextInt();
+                
+                totalBayar += hitungTotalHarga22(pilihanMenu, banyakItem);
+            } else {
+                System.out.println("Menu tidak tersedia");
+            }
+        System.out.print("Ingin memesan menu lagi? (Y/N): ");
+        status = sc.next();
+        }
 
         System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
 
