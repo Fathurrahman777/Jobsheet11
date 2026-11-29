@@ -40,13 +40,41 @@ public class Kafe22 {
         status = sc.next();
         }
 
-        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.next();
 
+        int besarDiskon = hitungDiskon(totalBayar, kodePromo, true);
+        int totalAkhir = totalBayar - besarDiskon;
+
+        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
+        System.out.println("besar diskon untuk pesanan anda: Rp" + besarDiskon);
+        System.out.println("Total yang harus dibayar: Rp" + totalAkhir);
     }
     public static int hitungTotalHarga22 (int pilihanMenu, int banyakItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
+    }
+    public static int hitungDiskon (int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = (total * 50) / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = (total * 30) / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = (total * 10) / 100;
+        }
+        int  totalDiskon = diskonPromo + diskonMember;
+        if (totalDiskon > total) {
+            totalDiskon = total;
+        }
+        return totalDiskon;
     }
 }
