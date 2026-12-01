@@ -32,5 +32,12 @@ public class HitungBalok22 {
         System.out.println("Volume Balok adalah " + vol);
         input.close();
     }
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        int luas1 = hitungLuas(p, l);
+        int luas2 = hitungLuas(p, t);
+        int luas3 = hitungLuas(l, t);
+
+        return 2 * (luas1 + luas2 + luas3);
+    }
     
 }
