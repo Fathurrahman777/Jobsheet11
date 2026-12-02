@@ -1,13 +1,18 @@
 import java.util.Scanner;
 public class Rekaplaundry22 {
-    public static void inputData(String[] layanan, int[][] data) {
+    
+    public static void inputData(Scanner sc, String[] layanan, int[] harga,  int[][] data) {
 
         for (int i = 0; i < layanan.length; i++) {
-            System.out.println("\nLayanan: " + layanan[i]);
+            System.out.print("Masukkan nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = sc.next();
+
+            System.out.print("Masukkan harga per Kg: ");
+            harga[i] = sc.nextInt();
 
             for (int j = 0; j < data[i].length; j++) {
                 System.out.print("Berat cucian hari ke-" + (j + 1) + ": ");
-                data[i][j] = new java.util.Scanner(System.in).nextInt();
+                data[i][j] = sc.nextInt();
             }
 
             System.out.println();
@@ -18,8 +23,8 @@ public class Rekaplaundry22 {
         System.out.println("\n====== Rekap Laundry ======");
         System.out.println("Layanan\t\tHaga/kg");
 
-        for (int j = 0; j < data[0].length; j++) {
-            System.out.print("\tHari " + (j + 1));
+        for (int i = 0; i < data[0].length; i++) {
+            System.out.print("\tHari " + (i + 1));
         }
         System.out.println();
 
@@ -95,11 +100,19 @@ public class Rekaplaundry22 {
     }
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        String[] layanan ={"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Ekspress"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        int[][] data = {{12, 15, 10, 18, 20, 25}, {20, 18, 22, 15, 30, 35}, {8, 5, 10, 7, 6, 12}, {3, 6, 2, 5, 8, 10}};
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = sc.nextInt();
 
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = sc.nextInt();
+
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int [jumlahLayanan];
+        int[][] data = new int[jumlahLayanan][jumlahHari];
+
+        inputData(sc, layanan, harga, data);
         tampilData(layanan, harga, data);
 
         System.out.println("\n======= TOTAL BERAT PERLAYANAN =======");
